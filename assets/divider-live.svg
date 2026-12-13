@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="48" viewBox="0 0 900 48" role="img" aria-label="Lavender gothic ornamental divider">
+  <defs>
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#937cc4" stop-opacity="0" />
+      <stop offset="22%" stop-color="#937cc4" stop-opacity="0.7" />
+      <stop offset="50%" stop-color="#e9d5ff" stop-opacity="1" />
+      <stop offset="78%" stop-color="#937cc4" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#937cc4" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="dSpark" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e9d5ff" stop-opacity="0.95" />
+      <stop offset="50%" stop-color="#937cc4" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#937cc4" stop-opacity="0" />
+    </radialGradient>
+    <filter id="dGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.5" result="b" />
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <style><![CDATA[
+    .pulseL { animation: moveL 4.2s cubic-bezier(0.25, 0.1, 0.25, 1) infinite; }
+    .pulseR { animation: moveR 4.2s cubic-bezier(0.25, 0.1, 0.25, 1) infinite; }
+    .cStar { transform-box: fill-box; transform-origin: center; animation: starPulse 4.2s ease-in-out infinite; }
+    @keyframes moveL {
+      0% { transform: translateX(0px); opacity: 0; }
+      14% { opacity: 0.9; }
+      84% { opacity: 0.35; }
+      100% { transform: translateX(-390px); opacity: 0; }
+    }
+    @keyframes moveR {
+      0% { transform: translateX(0px); opacity: 0; }
+      14% { opacity: 0.9; }
+      84% { opacity: 0.35; }
+      100% { transform: translateX(390px); opacity: 0; }
+    }
+    @keyframes starPulse {
+      0%, 100% { transform: scale(0.75); opacity: 0.55; }
+      20% { transform: scale(1.22); opacity: 1; }
+      58% { transform: scale(0.9); opacity: 0.7; }
+    }
+  ]]></style>
+
+  <!-- Symmetrical cyber-gothic lavender filigree -->
+  <line x1="40" y1="24" x2="860" y2="24" stroke="url(#lineGrad)" stroke-width="1.2" />
+  <path d="M 300 24 Q 375 10 434 24 Q 375 38 300 24 Z" fill="none" stroke="#937cc4" stroke-opacity="0.55" stroke-width="1" />
+  <path d="M 600 24 Q 525 10 466 24 Q 525 38 600 24 Z" fill="none" stroke="#937cc4" stroke-opacity="0.55" stroke-width="1" />
+
+  <!-- Subtle needle thorns -->
+  <path d="M 240 24 L 265 18 L 258 24 L 265 30 Z" fill="#937cc4" fill-opacity="0.7" />
+  <path d="M 660 24 L 635 18 L 642 24 L 635 30 Z" fill="#937cc4" fill-opacity="0.7" />
+  <path d="M 412 24 L 424 14 L 422 24 L 424 34 Z" fill="#c4b5fd" fill-opacity="0.8" />
+  <path d="M 488 24 L 476 14 L 478 24 L 476 34 Z" fill="#c4b5fd" fill-opacity="0.8" />
+
+  <!-- Radiating lavender pulses -->
+  <ellipse class="pulseL" cx="450" cy="24" rx="46" ry="8" fill="url(#dSpark)" />
+  <ellipse class="pulseR" cx="450" cy="24" rx="46" ry="8" fill="url(#dSpark)" />
+
+  <!-- Central 4-point gothic star -->
+  <path class="cStar" fill="#e9d5ff" filter="url(#dGlow)"
+        d="M 450 10 Q 450 24 464 24 Q 450 24 450 38 Q 450 24 436 24 Q 450 24 450 10 Z" />
+</svg>

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="176" viewBox="0 0 900 176" role="img" aria-label="Animated terminal status for sh-1m-0">
+  <defs>
+    <clipPath id="tclip">
+      <polygon points="12,2 888,2 898,12 898,164 888,174 12,174 2,164 2,12" />
+    </clipPath>
+    <linearGradient id="tbg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#110d1b" />
+      <stop offset="100%" stop-color="#08060e" />
+    </linearGradient>
+    <linearGradient id="tborder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#937cc4" />
+      <stop offset="50%" stop-color="#4c3b73" />
+      <stop offset="100%" stop-color="#c4b5fd" />
+    </linearGradient>
+    <pattern id="tscan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#c4b5fd" fill-opacity="0.03" />
+    </pattern>
+  </defs>
+
+  <style><![CDATA[
+    .mono {
+      font-family: "Cascadia Code", "JetBrains Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+      font-size: 12.5px;
+    }
+    .hdr { font-size: 11px; letter-spacing: 1.4px; fill: #a78bfa; }
+    .prompt { fill: #c4b5fd; font-weight: 700; }
+    .cmd { fill: #f5f3ff; }
+    .ok { fill: #a78bfa; font-weight: 700; }
+    .key { fill: #937cc4; }
+    .val { fill: #e2dcf2; }
+    .dim { fill: #7c6b9e; }
+    .l1 { animation: reveal 9s ease-out infinite; }
+    .l2 { animation: reveal2 9s ease-out infinite; }
+    .l3 { animation: reveal3 9s ease-out infinite; }
+    .l4 { animation: reveal4 9s ease-out infinite; }
+    .cur { animation: blink 1s step-end infinite; }
+    @keyframes reveal {
+      0%, 4% { opacity: 0; }
+      10%, 92% { opacity: 1; }
+      100% { opacity: 0.4; }
+    }
+    @keyframes reveal2 {
+      0%, 14% { opacity: 0; }
+      20%, 92% { opacity: 1; }
+      100% { opacity: 0.4; }
+    }
+    @keyframes reveal3 {
+      0%, 24% { opacity: 0; }
+      30%, 92% { opacity: 1; }
+      100% { opacity: 0.4; }
+    }
+    @keyframes reveal4 {
+      0%, 34% { opacity: 0; }
+      40%, 92% { opacity: 1; }
+      100% { opacity: 0.4; }
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+  ]]></style>
+
+  <g clip-path="url(#tclip)">
+    <rect width="900" height="176" fill="url(#tbg)" />
+    <rect width="900" height="176" fill="url(#tscan)" />
+
+    <!-- Header Bar -->
+    <rect x="0" y="0" width="900" height="32" fill="#181229" />
+    <line x1="0" y1="32" x2="900" y2="32" stroke="#3d2f61" stroke-width="1" />
+
+    <!-- Window Dots (Lavender shades) -->
+    <circle cx="22" cy="16" r="4.5" fill="#c4b5fd" />
+    <circle cx="38" cy="16" r="4.5" fill="#937cc4" />
+    <circle cx="54" cy="16" r="4.5" fill="#5c4a87" />
+
+    <text class="mono hdr" x="450" y="20" text-anchor="middle">sh-1m-0@wow-prime</text>
+    <text class="mono" x="878" y="20" text-anchor="end" font-size="10.5" fill="#7c6b9e">LUA 5.1 · 30300</text>
+
+    <!-- Terminal Lines -->
+    <g transform="translate(26, 60)">
+      <text class="mono" x="0" y="0">
+        <tspan class="prompt">sh-1m-0@prime:~$</tspan><tspan class="cmd"> status --elvui</tspan>
+      </text>
+
+      <text class="mono l1" x="0" y="26">
+        <tspan class="ok">[OK]</tspan><tspan class="key"> addons    :: </tspan><tspan class="val">ElvUI 16.04 (15 модулей) · PrimePlus v0.7.0 (7 модулей)</tspan>
+      </text>
+
+      <text class="mono l2" x="0" y="50">
+        <tspan class="ok">[OK]</tspan><tspan class="key"> pipeline  :: </tspan><tspan class="val">GitHub Actions → автоматическая сборка релизов по X-PrimeDate</tspan>
+      </text>
+
+      <text class="mono l3" x="0" y="74">
+        <tspan class="ok">[OK]</tspan><tspan class="key"> telegram  :: </tspan><tspan class="val">@wow_prime_elvui_updates · @fckcracker</tspan>
+      </text>
+
+      <g class="l4" transform="translate(0, 98)">
+        <text class="mono" x="0" y="0">
+          <tspan class="prompt">› </tspan><tspan class="dim">ready for next release</tspan>
+        </text>
+        <rect class="cur" x="184" y="-11" width="8" height="14" fill="#c4b5fd" />
+      </g>
+    </g>
+  </g>
+
+  <polygon points="12,2 888,2 898,12 898,164 888,174 12,174 2,164 2,12"
+           fill="none" stroke="url(#tborder)" stroke-width="1.2" />
+</svg>
